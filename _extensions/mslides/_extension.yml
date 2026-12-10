@@ -11,7 +11,13 @@ contributes:
     - beamer.lua
   formats:
     revealjs:
-      theme: [default, mslides.scss]
+      theme: [simple, default, mslides.scss]
+      echo: true
+      date-format: long
+      fig-dpi: 300
+      fig-format: svg
+      code-fold: true
+      preview-links: auto
       include-after-body:
         - mathjax-scroll-view.html
         # The appendix slides are out of the slide count: number them A1, A2, ...
@@ -58,9 +64,21 @@ contributes:
       # A handout of the same slides, each in its last state.
       pdf-engine: lualatex
       theme: mslides
+      echo: true
+      date-format: long
+      fig-dpi: 300
       format-resources:
         - beamerthememslides.sty
-      classoption: [handout]
+      # notheorems: the theorems of Quarto replace those of Beamer.
+      classoption: [handout, notheorems]
+      aspectratio: 43
+      fig-height: 4
+      colorlinks: false
+      link-citations: true
+      biblio-title: References
+      include-in-header:
+        - text: |
+            \setbeamerfont{subtitle}{size=\tiny}
       # PDF/A-2b: hyperref gives every link the print flag that PDF/A requires.
       hyperrefoptions:
         - pdfa

@@ -160,10 +160,14 @@
     \hspace{13.5pt}}%
   \vspace{4pt}%
 }
-% The logo of `\logo`, in the top right corner.
+% The logo of `\logo`, in the top right corner, when there is one: an empty
+% box has no height to scale.
 \setbeamertemplate{headline}{%
-  \vbox to 0pt{\vskip10.5pt
-    \hbox to \paperwidth{\hfill\resizebox{!}{29pt}{\insertlogo}\hspace{13.5pt}}\vss}%
+  \sbox0{\insertlogo}%
+  \ifdim\ht0>0pt
+    \vbox to 0pt{\vskip10.5pt
+      \hbox to \paperwidth{\hfill\resizebox{!}{29pt}{\usebox0}\hspace{13.5pt}}\vss}%
+  \fi
 }
 % Not at the bottom of the right sidebar, where Beamer puts it by default.
 \setbeamertemplate{sidebar right}{}
