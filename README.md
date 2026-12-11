@@ -1,7 +1,7 @@
 # mslides
 
 Quarto formats for slides: `mslides-revealjs` for the deck and
-`mslides-beamer` for a PDF handout of the same source.
+`mslides-beamer` for a PDF handout of the same source, `handout.pdf`.
 
 ## Use
 
